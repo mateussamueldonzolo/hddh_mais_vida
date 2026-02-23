@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hipertensiva & GlicoVida - Saúde Cardiovascular</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.5s ease-in-out; }
+        .animate-slideIn { animation: slideIn 0.3s ease-out; }
+        .animate-pulse { animation: pulse 2s infinite; }
+        .animate-bounce { animation: bounce 1s infinite; }
+        .line-clamp-4 {
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased">
+
+    <!-- TOP PROMO BANNER -->
+    <div id="promoBanner" class="bg-gradient-to-r from-red-600 to-red-700 text-white text-sm text-center py-3">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-center gap-4">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+            <span class="font-bold" id="promoText">
+                🔥 OFERTA RELÂMPAGO: Hipertensiva com 50% OFF - Últimas 47 unidades!
+            </span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="sticky top-0 bg-white shadow-md z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span id="productName" class="text-2xl font-bold text-red-600">Hipertensiva</span>
+                    <div class="hidden sm:flex items-center gap-1 bg-gray-100 px-3 py-1 rounded-full">
+                        <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                        <span class="text-xs font-medium text-gray-600">desde 2022</span>
+                    </div>
+                </div>
+                <nav class="hidden md:flex items-center gap-8">
+                    <button id="btnHipertensiva" class="font-medium text-red-600 font-semibold">Hipertensiva</button>
+                    <button id="btnGlicovida" class="font-medium text-gray-700 hover:text-blue-600">GlicoVida</button>
+                </nav>
+                <button id="btnFalarEspecialista" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    <span>Falar com Especialista</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="heroSection" class="py-12 bg-gradient-to-b from-white bg-red-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <div id="clientesBadge" class="inline-block bg-red-50 text-red-600 px-4 py-2 rounded-full text-sm font-semibold">
+                            ⚕️ + de 1247 clientes satisfeitos
+                        </div>
+                        <div class="inline-flex items-center gap-1 bg-yellow-100 px-3 py-1 rounded-full">
+                            <svg class="w-4 h-4 text-yellow-600 fill-yellow-600" viewBox="0 0 24 24">
+                                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path>
+                            </svg>
+                            <span id="ratingBadge" class="text-sm font-medium text-yellow-700">4.8</span>
+                        </div>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+                        <span id="productTitle1">Hipertensiva</span>: <span id="productTitle2" class="text-red-600">Pressão Equilibrada,</span> <span id="productTitle3">Coração Protegido</span>
+                    </h1>
+                    <p id="productDescription" class="text-xl text-gray-600">Suplemento natural para auxiliar no equilíbrio da pressão arterial e saúde cardiovascular</p>
+                    <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-1" id="ratingStars">
+                            <svg class="w-5 h-5 text-yellow-400 fill-yellow-400" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
+                            <svg class="w-5 h-5 text-yellow-400 fill-yellow-400" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
+                            <svg class="w-5 h-5 text-yellow-400 fill-yellow-400" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
+                            <svg class="w-5 h-5 text-yellow-400 fill-yellow-400" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
+                            <svg class="w-5 h-5 text-gray-300" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
+                        </div>
+                        <span id="ratingValue" class="font-semibold">4.8 de 5</span>
+                        <span id="ratingCount" class="text-gray-500">(6 avaliações)</span>
+                    </div>
+                    <div class="space-y-4" id="benefitsList">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="text-gray-700">Auxilia no equilíbrio da pressão arterial desde as primeiras semanas.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="text-gray-700">Fortalece a saúde do coração e melhora a circulação sanguínea.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="text-gray-700">Apoia a limpeza natural dos vasos sanguíneos e redução de placas.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="text-gray-700">Reduz dores de cabeça, tonturas e cansaço.</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2 pt-4" id="targetAreas">
+                        <div class="text-center">
+                            <div class="bg-red-50 text-red-700 font-bold py-2 px-1 rounded-lg text-sm">CORPO</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-red-50 text-red-700 font-bold py-2 px-1 rounded-lg text-sm">CORAÇÃO</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-red-50 text-red-700 font-bold py-2 px-1 rounded-lg text-sm">CABEÇA</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-red-50 text-red-700 font-bold py-2 px-1 rounded-lg text-sm">CIRCULAÇÃO</div>
+                        </div>
+                    </div>
+                    <a href="#comprar" class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 shadow-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        COMPRAR COM 50% DE DESCONTO
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="relative">
+                    <div class="bg-white rounded-3xl shadow-2xl p-8">
+                        <div class="relative mb-6">
+                            <div class="absolute -top-4 -right-4 bg-red-500 text-white px-6 py-3 rounded-full font-bold text-xl shadow-lg transform rotate-12 animate-pulse">
+                                50% OFF
+                            </div>
+                            <div id="productImageContainer" class="aspect-square w-full bg-gradient-to-br from-red-50 to-white rounded-2xl flex items-center justify-center p-8">
+                                <img src="https://placehold.co/300x300/red/white?text=Hipertensiva" alt="Hipertensiva" class="w-full h-full object-contain" />
+                            </div>
+                        </div>
+                        <div class="text-center mb-6">
+                            <div class="text-gray-500 text-lg line-through mb-2" id="originalPrice">De 65.000 Kz</div>
+                            <div class="text-5xl font-bold text-red-600 mb-2" id="currentPrice">45.000 Kz</div>
+                            <div class="text-sm text-gray-600 mb-3">⚡ <strong>Preço promocional por tempo limitado</strong></div>
+                            <div class="bg-red-50 p-3 rounded-xl mb-3">
+                                <div class="flex items-center justify-center gap-2 text-red-600 font-semibold mb-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>A oferta termina em:</span>
+                                </div>
+                                <div class="flex justify-center gap-3" id="timer">
+                                    <div class="bg-white px-3 py-2 rounded-lg shadow-sm">
+                                        <span class="text-2xl font-bold text-gray-800" id="hours">23</span>
+                                        <span class="text-xs text-gray-500 block">horas</span>
+                                    </div>
+                                    <div class="bg-white px-3 py-2 rounded-lg shadow-sm">
+                                        <span class="text-2xl font-bold text-gray-800" id="minutes">59</span>
+                                        <span class="text-xs text-gray-500 block">min</span>
+                                    </div>
+                                    <div class="bg-white px-3 py-2 rounded-lg shadow-sm">
+                                        <span class="text-2xl font-bold text-gray-800" id="seconds">59</span>
+                                        <span class="text-xs text-gray-500 block">seg</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-center gap-2 text-sm text-orange-600 font-medium">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"></path>
+                                </svg>
+                                <span id="stock">Apenas 47 unidades disponíveis em estoque</span>
+                            </div>
+                        </div>
+                        <button id="btnComprarAgora" class="w-full bg-gradient-to-r from-red-600 to-red-700 hover:opacity-90 text-white py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-3 transition-all transform hover:scale-105 shadow-xl">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            COMPRAR AGORA COM 50% OFF
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-6">
+                        <div class="flex items-center gap-2 bg-white p-3 rounded-xl shadow">
+                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
+                            </svg>
+                            <span class="text-sm font-medium">Envio gratuito</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white p-3 rounded-xl shadow">
+                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="text-sm font-medium">Entrega 24h</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white p-3 rounded-xl shadow">
+                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                            </svg>
+                            <span class="text-sm font-medium">Pagamento na entrega</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white p-3 rounded-xl shadow">
+                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                            <span class="text-sm font-medium">Produto 100% natural</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCTOR SECTION -->
+    <section class="py-20 bg-gradient-to-br from-gray-50 to-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-2 bg-blue-100 px-4 py-2 rounded-full mb-4">
+                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                    <span class="font-semibold text-blue-600">ESPECIALISTA INTERNACIONAL</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" id="doctorSectionTitle">
+                    O que o especialista diz sobre o Hipertensiva
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto" id="doctorSectionSubtitle">
+                    Recomendação médica para o tratamento da hipertensão em Angola
+                </p>
+            </div>
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border-2" id="doctorCard">
+                <div class="relative h-80 bg-gradient-to-r from-red-600 to-red-700" id="doctorHeader">
+                    <img src="https://placehold.co/800x320/red/white?text=Dr.+Lucas" alt="Dr. Lucas Bombo Diaketê" class="w-full h-full object-cover object-center" />
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-8">
+                        <h3 class="text-3xl font-bold text-white" id="doctorName">Dr. Lucas Bombo Diaketê</h3>
+                        <p class="text-white/80 text-lg" id="doctorSpecialty">Especialista em Hipertensão e Cardiologia Preventiva – África do Sul</p>
+                    </div>
+                    <div class="absolute top-6 right-6 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full flex items-center gap-2 shadow-lg">
+                        <img src="https://placehold.co/24/blue/white?text=🇿🇦" alt="flag" class="w-6 h-6 rounded-full" />
+                        <span class="text-sm font-medium">Especialista Internacional</span>
+                    </div>
+                    <button id="btnVerAnalise" class="absolute bottom-6 right-6 bg-white/90 backdrop-blur-sm hover:bg-white text-gray-900 px-4 py-2 rounded-full flex items-center gap-2 shadow-lg transition-all transform hover:scale-105">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                        <span class="text-sm font-medium">Ver análise completa</span>
+                    </button>
+                </div>
+                <div class="p-10">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></div>
+                        <div class="w-3 h-3 rounded-full bg-gray-300"></div>
+                        <div class="w-3 h-3 rounded-full bg-gray-300"></div>
+                        <span class="text-sm text-gray-500 ml-2">Conteúdo muda automaticamente a cada 3 segundos</span>
+                    </div>
+                    <div id="doctorTextContainer" class="space-y-4 animate-fadeIn">
+                        <p class="text-gray-700 text-lg italic border-l-4 border-yellow-400 pl-4" id="doctorQuote">
+                            “Me surpreende como a hipertensão ainda é tratada em Angola”
+                        </p>
+                        <p class="text-gray-600" id="doctorFullText">Como médico africano que trabalha com hipertensão em vários países do continente, incluindo África do Sul, Namíbia e Botswana, vejo o mesmo padrão repetido em Angola: os pacientes são tratados como se estivéssemos nos anos 90. A maioria recebe apenas comprimidos para baixar a pressão arterial de forma temporária, sem nunca abordar a causa raiz – os vasos sanguíneos inflamados, rígidos e entupidos por placas de colesterol, açúcar e toxinas acumuladas ao longo dos anos. Em Angola, o paciente toma o medicamento, a pressão desce por 4-6 horas… depois sobe de novo. Essas flutuações constantes aceleram o desgaste dos vasos, sobrecarregam o coração e aumentam dramaticamente o risco de AVC, enfarte e insuficiência renal. É um ciclo vicioso que mantém a doença ativa e o paciente dependente de farmácias, enquanto o problema real continua crescendo silenciosamente. Na África do Sul e em outros países mais avançados do continente, abandonámos esse modelo há mais de 20 anos. Hoje sabemos que a hipertensão relacionada à idade (96% dos casos) tem como causa principal o estreitamento e a inflamação dos vasos sanguíneos.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="#comprar" class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 shadow-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                        <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path>
+                    </svg>
+                    SEGUIR RECOMENDAÇÃO DO ESPECIALISTA
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCTOR MODAL -->
+    <div id="doctorModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-md" onclick="closeDoctorModal()"></div>
+        <div class="relative bg-white/95 backdrop-blur-xl rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-2xl border border-red-200">
+            <div class="sticky top-0 bg-red-600/90 backdrop-blur-xl text-white p-6 rounded-t-2xl flex items-center justify-between border-b border-red-400">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Análise do Dr. Lucas Bombo Diaketê
+                </h3>
+                <button onclick="closeDoctorModal()" class="p-2 hover:bg-white/20 rounded-lg transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6" id="doctorModalContent">
+                <!-- Conteúdo será preenchido via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- DISEASE INFO SECTION -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-2 bg-red-100 px-4 py-2 rounded-full mb-4">
+                    <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    <span class="font-semibold text-red-600">ALERTA DE SAÚDE</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" id="diseaseTitle">Hipertensão em Angola: Um Perigo Silencioso</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Conheça os números alarmantes e os sintomas que não deve ignorar</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 mb-12" id="diseaseStats">
+                <div class="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 text-center shadow-lg border border-gray-100">
+                    <div class="text-4xl font-bold text-red-600 mb-2">1 em cada 3</div>
+                    <p class="text-gray-600">Adultos angolanos tem pressão alta</p>
+                </div>
+                <div class="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 text-center shadow-lg border border-gray-100">
+                    <div class="text-4xl font-bold text-red-600 mb-2">70%</div>
+                    <p class="text-gray-600">Não sabem que têm hipertensão</p>
+                </div>
+                <div class="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 text-center shadow-lg border border-gray-100">
+                    <div class="text-4xl font-bold text-red-600 mb-2">15.000+</div>
+                    <p class="text-gray-600">Mortes por ano relacionadas</p>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-red-50 rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        Sintomas comuns
+                    </h3>
+                    <ul class="space-y-3" id="symptomsList">
+                        <li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 bg-red-500 rounded-full"></div>Dores de cabeça frequentes</li>
+                        <li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 bg-red-500 rounded-full"></div>Tonturas e visão turva</li>
+                        <li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 bg-red-500 rounded-full"></div>Cansaço excessivo</li>
+                        <li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 bg-red-500 rounded-full"></div>Palpitações</li>
+                        <li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 bg-red-500 rounded-full"></div>Falta de ar</li>
+                        <li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 bg-red-500 rounded-full"></div>Zumbido nos ouvidos</li>
+                    </ul>
+                </div>
+                <div class="bg-orange-50 rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"></path>
+                        </svg>
+                        Riscos se não tratado
+                    </h3>
+                    <ul class="space-y-3" id="risksList">
+                        <li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 bg-orange-500 rounded-full"></div><span class="font-medium">Derrame cerebral (AVC)</span></li>
+                        <li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 bg-orange-500 rounded-full"></div><span class="font-medium">Enfarte do miocárdio</span></li>
+                        <li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 bg-orange-500 rounded-full"></div><span class="font-medium">Insuficiência renal</span></li>
+                        <li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 bg-orange-500 rounded-full"></div><span class="font-medium">Problemas de visão</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <p class="text-lg text-gray-600 mb-6"><strong>Não ignore estes sinais!</strong> Quanto mais cedo agir, melhor será sua qualidade de vida.</p>
+                <a href="#comprar" class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105">
+                    COMEÇAR MEU TRATAMENTO AGORA
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY BETTER SECTION -->
+    <section id="whyBetterSection" class="py-16 bg-red-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-8 text-center" id="whyBetterTitle">
+                Porque é que o Hipertensiva é melhor do que outros tratamentos?
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="text-red-600 text-4xl font-bold mb-4" id="whyBetterStat">30-40%</div>
+                    <p class="text-gray-700" id="whyBetterStatText">Dos adultos angolanos acima dos 40 anos têm hipertensão</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="text-red-600 text-4xl font-bold mb-4">⚠️ Perigoso</div>
+                    <p class="text-gray-700" id="whyBetterWarning">A hipertensão é silenciosa, mas perigosa: se ignorada, pode levar a derrame, enfarte ou danos nos rins.</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-8 shadow-lg mb-8">
+                <p class="text-gray-700 text-lg leading-relaxed" id="whyBetterDescription">
+                    <strong>Não adie a sua saúde!</strong> A fórmula Hipertensiva, desenvolvida com inspiração em soluções naturais avançadas, é considerada uma das melhores formas de apoiar o equilíbrio de forma sustentável.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8" id="effectsList">
+                <div class="bg-gradient-to-br from-red-600 to-red-700 text-white rounded-2xl p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        ATUA
+                    </h3>
+                    <p class="opacity-90">na elasticidade e limpeza dos vasos sanguíneos</p>
+                </div>
+                <div class="bg-gradient-to-br from-red-600 to-red-700 text-white rounded-2xl p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                        APOIA
+                    </h3>
+                    <p class="opacity-90">o coração e a circulação natural</p>
+                </div>
+            </div>
+            <div class="text-center mt-8">
+                <button id="btnEncomendarAgora" class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-bold text-lg">
+                    ENCOMENDAR AGORA
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFORMATIVE SECTION WITH IMAGES -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 text-center" id="infoTitle">
+                Informações importantes sobre o Hipertensiva
+            </h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Conheça mais sobre como nosso produto funciona e por que ele pode ser a solução que você procura
+            </p>
+            <div class="space-y-16" id="informativeImages">
+                <!-- Será preenchido via JS -->
+            </div>
+            <div class="text-center mt-16">
+                <button id="btnGarantirProduto" class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    GARANTIR O MEU HIPERTENSIVA AGORA
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFO MODAL -->
+    <div id="infoModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-md" onclick="closeInfoModal()"></div>
+        <div class="relative bg-white/95 backdrop-blur-xl rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-2xl border border-red-200">
+            <div class="sticky top-0 bg-red-600/90 backdrop-blur-xl text-white p-6 rounded-t-2xl flex items-center justify-between border-b border-red-400">
+                <h3 class="text-xl font-bold flex items-center gap-2" id="infoModalTitle">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Informações detalhadas
+                </h3>
+                <button onclick="closeInfoModal()" class="p-2 hover:bg-white/20 rounded-lg transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6" id="infoModalContent">
+                <!-- Conteúdo será preenchido via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- WHY YOU'LL LOVE IT -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center" id="loveTitle">
+                Porque vai adorar o Hipertensiva
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8" id="lovePoints">
+                <!-- Será preenchido via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonialsSection" class="py-16 bg-red-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-4">
+                <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm">
+                    <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <span class="font-semibold" id="totalTestimonials">+ de 1247 clientes satisfeitos</span>
+                </div>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 text-center">O que nossos clientes estão dizendo</h2>
+            <p class="text-center text-gray-600 mb-8">Histórias reais de pessoas como você que transformaram sua saúde</p>
+            
+            <!-- Rating Summary -->
+            <div class="bg-white rounded-2xl p-6 mb-10 max-w-3xl mx-auto shadow-md">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-center md:text-left">
+                        <div class="text-5xl font-bold text-red-600 animate-pulse" id="averageRating">4.8</div>
+                        <div class="flex items-center gap-1 justify-center md:justify-start my-2" id="ratingSummaryStars">
+                            <svg class="w-5 h-5 text-yellow-400 fill-yellow-400 animate-bounce" style="animation-delay: 0s;" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
+                            <svg class="w-5 h-5 text-yellow-400 fill-yellow-400 animate-bounce" style="animation-delay: 0.1s;" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
+                            <svg class="w-5 h-5 text-yellow-400 fill-yellow-400 animate-bounce" style="animation-delay: 0.2s;" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
+                            <svg class="w-5 h-5 text-yellow-400 fill-yellow-400 animate-bounce" style="animation-delay: 0.3s;" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
+                            <svg class="w-5 h-5 text-gray-300" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
+                        </div>
+                        <div class="text-gray-600" id="totalRatings">6 avaliações verificadas</div>
+                    </div>
+                    <div class="flex-1 max-w-md" id="ratingBars">
+                        <!-- Será preenchido via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="testimonialsGrid">
+                <!-- Será preenchido via JS -->
+            </div>
+
+            <div class="text-center mt-8" id="viewMoreButton">
+                <button id="btnVerMaisDepoimentos" class="inline-flex items-center gap-2 text-red-600 hover:text-red-700 font-semibold bg-white px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all transform hover:scale-105">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    Ver mais 3 depoimentos
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6 mt-12">
+                <div class="flex items-center gap-2 text-sm text-gray-600 animate-pulse" style="animation-delay: 0s;">
+                    <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                    Clientes verificados
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-600 animate-pulse" style="animation-delay: 0.2s;">
+                    <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    98% de aprovação
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-600 animate-pulse" style="animation-delay: 0.4s;">
+                    <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                    </svg>
+                    Feedbacks reais
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-600 animate-pulse" style="animation-delay: 0.6s;">
+                    <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Sem avaliações falsas
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORDER FORM SECTION (COM INTEGRAÇÃO COM O DASHBOARD) -->
+    <section id="comprar" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-gradient-to-br from-red-600 to-red-700 text-white rounded-3xl p-8 md:p-12 shadow-2xl">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-4">PREENCHA O FORMULÁRIO PARA FAZER A SUA ENCOMENDA</h2>
+                        <p class="text-white/80 mb-6">Em seguida, um dos nossos consultores entrará em contacto consigo e prestará assistência completamente gratuita.</p>
+                        <form id="formSolicitacao" class="space-y-4">
+                            <input type="text" id="nomeCliente" placeholder="Nome e apelido" class="w-full px-4 py-3 rounded-lg text-gray-900" required>
+                            <input type="tel" id="telefoneCliente" placeholder="+244 - 923 123 456" class="w-full px-4 py-3 rounded-lg text-gray-900" required>
+                            <select id="produtoCliente" class="w-full px-4 py-3 rounded-lg text-gray-900" required>
+                                <option value="">Selecione o produto</option>
+                                <option value="hipertensiva">Hipertensiva</option>
+                                <option value="glicovida">GlicoVida</option>
+                            </select>
+                            <select id="tipoCliente" class="w-full px-4 py-3 rounded-lg text-gray-900" required>
+                                <option value="">Selecione o tipo</option>
+                                <option value="compra">Quero Comprar</option>
+                                <option value="especialista">Falar com Especialista</option>
+                            </select>
+                            <textarea id="observacoesCliente" placeholder="Observações (opcional)" class="w-full px-4 py-3 rounded-lg text-gray-900" rows="2"></textarea>
+                            <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-4 rounded-lg text-lg transition-colors transform hover:scale-105">
+                                ENVIAR SOLICITAÇÃO
+                            </button>
+                        </form>
+                        <div id="mensagemSucesso" class="mt-4 bg-green-500 text-white p-3 rounded-lg text-center hidden">
+                            ✅ Solicitação enviada com sucesso! Entraremos em contato.
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                            <div class="text-5xl font-bold mb-2">45.000</div>
+                            <div class="text-xl mb-2">Kz</div>
+                            <div class="text-sm line-through opacity-70 mb-1">65.000 Kz</div>
+                            <div class="text-sm font-semibold bg-yellow-500 text-gray-900 inline-block px-3 py-1 rounded-full mb-4">50% DE DESCONTO</div>
+                            <div class="space-y-2 mb-4 text-sm">
+                                <div class="flex items-center gap-2 justify-center"><svg class="w-4 h-4 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Envio gratuito em 48h</span></div>
+                                <div class="flex items-center gap-2 justify-center"><svg class="w-4 h-4 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Pagamento na entrega</span></div>
+                                <div class="flex items-center gap-2 justify-center"><svg class="w-4 h-4 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Produto 100% natural</span></div>
+                                <div class="flex items-center gap-2 justify-center"><svg class="w-4 h-4 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Satisfação garantida</span></div>
+                            </div>
+                            <div class="border-t border-white/20 pt-4">
+                                <p class="text-xs opacity-90"><strong>Garantia:</strong> Entregamos em qualquer zona de Luanda no prazo de 24 horas. Pagamento apenas quando receber o produto.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faqSection" class="py-16 bg-red-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">PERGUNTAS FREQUENTES</h2>
+            <div class="space-y-4" id="faqList">
+                <!-- Será preenchido via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="py-16 bg-gradient-to-br from-red-700 to-red-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6" id="finalCTATitle">
+                Pronto para Equilibrar sua Pressão Naturalmente?
+            </h2>
+            <p class="text-xl text-red-200 mb-8" id="finalCTASubtitle">
+                Escolha o Hipertensiva e aproveite a promoção exclusiva
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button id="btnComprarFinal" class="group bg-yellow-500 hover:bg-yellow-600 text-gray-900 px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 inline-flex items-center justify-center gap-3 shadow-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    Comprar Hipertensiva Agora
+                    <svg class="w-5 h-5 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </button>
+                <button id="btnFalarAtendente" class="border-2 border-white text-white hover:bg-white/10 px-8 py-4 rounded-xl font-bold text-lg">
+                    <svg class="inline w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    Falar com Atendente
+                </button>
+            </div>
+            <div class="flex items-center justify-center gap-4 mt-6 text-white/80 text-sm">
+                <span>✅ Pagamento seguro</span>
+                <span>✅ Entrega garantida</span>
+                <span>✅ Produto desde 2022</span>
+            </div>
+            <p class="text-red-200 text-sm mt-6 font-semibold animate-pulse" id="finalStock">
+                ⚡ <strong>Últimas 47 unidades disponíveis</strong> • Promoção válida até o final do estoque
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER COM BOTÃO ADMIN DISCRETO -->
+    <footer class="bg-gray-900 text-white py-12 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-red-400 mb-4">Hipertensiva</h3>
+                    <p class="text-gray-400 text-sm">Suplemento natural para auxiliar no equilíbrio da pressão arterial e saúde cardiovascular</p>
+                    <div class="flex items-center gap-2 mt-4">
+                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                        <span class="text-gray-500 text-sm">Desde 2022 em Angola</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Produtos</h4>
+                    <ul class="space-y-2">
+                        <li><button class="text-gray-400 hover:text-white text-sm block w-full text-left">Hipertensiva</button></li>
+                        <li><button class="text-gray-400 hover:text-white text-sm block w-full text-left">GlicoVida</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Ajuda</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white text-sm">Entrega</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white text-sm">Pagamentos</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white text-sm">Política de Devolução</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white text-sm">Termos de Uso</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contato</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white text-sm">+244 923 123 456</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white text-sm">suporte@saude.ao</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white text-sm">Luanda, Angola</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Linha divisória -->
+            <div class="border-t border-gray-800 pt-8 relative">
+                <p class="text-gray-400 text-sm text-center">© 2022-2024 HDDH+VIDA. Todos os direitos reservados.</p>
+                <p class="text-gray-500 text-xs max-w-xl text-center mx-auto mt-2">
+                    Estes produtos são suplementos naturais e não substituem tratamento médico. Consulte um profissional de saúde.
+                </p>
+                
+                <!-- BOTÃO ADMIN DISCRETO NO RODAPÉ -->
+                <div class="absolute bottom-4 right-4">
+                    <button id="btnAdmin" class="bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white px-3 py-1 rounded text-xs flex items-center gap-1 transition-colors">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                        Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE LOGIN ADMIN -->
+    <div id="adminLoginModal" class="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl animate-slideIn">
+            <div class="text-center mb-6">
+                <div class="w-20 h-20 bg-gradient-to-br from-red-600 to-red-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900">Acesso Administrativo</h2>
+                <p class="text-gray-600 text-sm mt-2">Digite a senha para acessar o dashboard</p>
+            </div>
+            <form id="adminLoginForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+                    <input type="password" id="adminSenha" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="Digite a senha" required>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-bold py-3 px-4 rounded-lg transition-all transform hover:scale-105">
+                    Acessar Dashboard
+                </button>
+            </form>
+            <div id="adminLoginError" class="mt-4 text-red-600 text-sm text-center hidden">
+                ⚠️ Senha incorreta. Tente novamente.
+            </div>
+            <button onclick="fecharAdminModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- DASHBOARD ADMIN (inicialmente oculto) -->
+    <div id="adminDashboard" class="hidden fixed inset-0 bg-gray-100 z-50 overflow-y-auto">
+        <!-- Top Bar do Dashboard -->
+        <div class="bg-white shadow-md sticky top-0 z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <h2 class="text-2xl font-bold bg-gradient-to-r from-red-600 to-blue-600 bg-clip-text text-transparent">
+                            Dashboard Administrativo
+                        </h2>
+                        <span class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full flex items-center gap-1">
+                            <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                            Online
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm text-gray-600">
+                            Total: <span id="dashboardTotal" class="font-bold">0</span>
+                        </span>
+                        <button onclick="fecharDashboard()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                            Fechar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conteúdo do Dashboard -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+            <!-- Cards de Estatísticas Rápidas -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white rounded-xl p-4 shadow">
+                    <div class="text-sm text-gray-500">Total Solicitações</div>
+                    <div class="text-2xl font-bold" id="statTotal">0</div>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow">
+                    <div class="text-sm text-gray-500">Hipertensiva</div>
+                    <div class="text-2xl font-bold text-red-600" id="statHipertensiva">0</div>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow">
+                    <div class="text-sm text-gray-500">GlicoVida</div>
+                    <div class="text-2xl font-bold text-blue-600" id="statGlicovida">0</div>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow">
+                    <div class="text-sm text-gray-500">Pendentes</div>
+                    <div class="text-2xl font-bold text-yellow-600" id="statPendentes">0</div>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="bg-white rounded-xl p-4 shadow mb-6">
+                <div class="flex flex-wrap gap-4 items-center">
+                    <select id="filtroProdutoDashboard" class="border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                        <option value="todos">Todos os produtos</option>
+                        <option value="hipertensiva">Hipertensiva</option>
+                        <option value="glicovida">GlicoVida</option>
+                    </select>
+                    <select id="filtroStatusDashboard" class="border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                        <option value="todos">Todos os status</option>
+                        <option value="novo">Novo</option>
+                        <option value="contatado">Contatado</option>
+                        <option value="finalizado">Finalizado</option>
+                    </select>
+                    <input type="text" id="buscaDashboard" placeholder="Buscar por nome ou telefone..." class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                </div>
+            </div>
+
+            <!-- Lista de Solicitações -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold">Solicitações Recebidas</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Data</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nome</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Telefone</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Produto</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tipo</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardTabela" class="divide-y divide-gray-200">
+                            <!-- Dados serão inseridos via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHONE MODAL (Falar com Especialista) -->
+    <div id="phoneModal" class="fixed inset-0 bg-black/50 backdrop-blur-md flex items-center justify-center z-50 p-4 hidden">
+        <div class="bg-white/95 backdrop-blur-xl rounded-2xl p-8 max-w-md w-full shadow-2xl">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">Fale com um Especialista</h3>
+            <p class="text-gray-600 mb-6">Deixe seu número que ligamos para você</p>
+            <form id="formPhoneModal">
+                <input type="text" id="phoneModalNome" placeholder="Nome" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 mb-3" required>
+                <input type="tel" id="phoneModalTelefone" placeholder="+244 9XX XXX XXX" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 mb-4" required>
+                <select id="phoneModalProduto" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 mb-4">
+                    <option value="hipertensiva">Hipertensiva</option>
+                    <option value="glicovida">GlicoVida</option>
+                </select>
+                <div class="flex gap-3">
+                    <button type="submit" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium">Enviar</button>
+                    <button type="button" onclick="fecharPhoneModal()" class="px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // CONFIGURAÇÕES
+        const ADMIN_PASSWORD = "admin123"; // Altere para sua senha
+        let solicitacoes = [];
+        let currentProduct = 'hipertensiva';
+        let showAllTestimonials = false;
+        let doctorTextIndex = 0;
+        let timeLeft = { hours: 23, minutes: 59, seconds: 59 };
+
+        // DADOS COMPLETOS (copiados do React)
+        const drMabutoText = {
+            doctor: "Dr. Mabuto Elonga",
+            specialty: "Especialista em Endocrinologia, Diabetes e Metabolismo – Namíbia",
+            quote: "“Me surpreende como o desequilíbrio da glicose ainda é tratado em Angola”",
+            fullText: "Como endocrinologista que atende pacientes em vários países da África Austral, incluindo Namíbia, Botsuana e Zâmbia, vejo o mesmo erro repetido em Angola: o foco continua quase exclusivamente nos sintomas do desequilíbrio da glicose (cansaço, sede, visão turva), em vez de tratar a causa raiz. A maioria recebe apenas medicamentos ou insulina para forçar o controle do açúcar no sangue, mas isso não resolve o problema de fundo – o metabolismo lento, a resistência à insulina e o acúmulo de toxinas que prejudicam o pâncreas e o fígado ao longo dos anos. Em Angola, o paciente toma o remédio, a glicose desce por algumas horas… depois sobe de novo com qualquer refeição rica em carboidratos (funge, fuba, pão). Essas flutuações constantes danificam os vasos sanguíneos, os nervos, os olhos e os rins muito mais rápido do que a glicose alta constante. É um ciclo que mantém a doença ativa, aumenta o risco de complicações graves e deixa o paciente dependente de tratamentos caros para o resto da vida.",
+            symptoms: [
+                "Cansaço extremo à tarde, mesmo depois de comer",
+                "Sede constante e boca seca",
+                "Visão turva ou manchas flutuantes",
+                "Formigamento ou dormência nas mãos/pés",
+                "Cicatrização lenta de cortes ou feridas",
+                "Infecções frequentes (urina, pele, gengivas)",
+                "Ganho de peso inexplicável ou perda de peso sem motivo",
+                "Sono agitado ou sonolência diurna"
+            ],
+            recommendation: "A minha recomendação para angolanos com desequilíbrio de glicose: Comece a apoiar o metabolismo e a sensibilidade à insulina de forma natural e segura. O suplemento GlicoVida foi criado exatamente com essa visão: ingredientes naturais que ajudam a melhorar o processamento da glicose, reduzir inflamação metabólica e restaurar energia sem sobrecarregar o corpo. Muitos dos meus pacientes africanos que adotaram essa abordagem relatam: Menos fadiga pós-refeições, glicose mais estável ao longo do dia, mais disposição e foco mental, sono melhor e menos sede, menos medo de complicações futuras. Não é mágica – é ciência aplicada à natureza. Recomendo começar o quanto antes, especialmente em fevereiro, quando o metabolismo se acelera com as mudanças climáticas e o efeito de equilíbrio glicêmico é até 75% mais rápido.",
+            image: "https://placehold.co/800x320/blue/white?text=Dr.+Mabuto",
+            flag: "🇳🇦"
+        };
+
+        const drLucasText = {
+            doctor: "Dr. Lucas Bombo Diaketê",
+            specialty: "Especialista em Hipertensão e Cardiologia Preventiva – África do Sul",
+            quote: "“Me surpreende como a hipertensão ainda é tratada em Angola”",
+            fullText: "Como médico africano que trabalha com hipertensão em vários países do continente, incluindo África do Sul, Namíbia e Botswana, vejo o mesmo padrão repetido em Angola: os pacientes são tratados como se estivéssemos nos anos 90. A maioria recebe apenas comprimidos para baixar a pressão arterial de forma temporária, sem nunca abordar a causa raiz – os vasos sanguíneos inflamados, rígidos e entupidos por placas de colesterol, açúcar e toxinas acumuladas ao longo dos anos. Em Angola, o paciente toma o medicamento, a pressão desce por 4-6 horas… depois sobe de novo. Essas flutuações constantes aceleram o desgaste dos vasos, sobrecarregam o coração e aumentam dramaticamente o risco de AVC, enfarte e insuficiência renal. É um ciclo vicioso que mantém a doença ativa e o paciente dependente de farmácias, enquanto o problema real continua crescendo silenciosamente. Na África do Sul e em outros países mais avançados do continente, abandonámos esse modelo há mais de 20 anos. Hoje sabemos que a hipertensão relacionada à idade (96% dos casos) tem como causa principal o estreitamento e a inflamação dos vasos sanguíneos.",
+            symptoms: [
+                "Inchaço no rosto ou pernas ao acordar",
+                "Zumbido constante nos ouvidos",
+                "Tonturas ou vertigens ao levantar",
+                "Dores de cabeça frequentes (nuca ou têmporas)",
+                "Cansaço que não passa mesmo dormindo bem",
+                "Visão com manchas ou turvação",
+                "Palpitações ou sensação de aperto no peito",
+                "Varizes aparecendo ou piorando"
+            ],
+            recommendation: "A minha recomendação para angolanos com hipertensão: Comece a apoiar a limpeza e saúde vascular de forma natural e segura. O suplemento Hipertensiva foi criado exatamente com essa visão: ingredientes naturais que ajudam a reduzir inflamação, melhorar a elasticidade arterial e promover uma circulação mais fluida e saudável. Muitos dos meus pacientes africanos que adotaram essa abordagem relatam: Pressão mais estável sem picos constantes, menos dores de cabeça e tonturas, mais energia e leveza no corpo, sono mais tranquilo, menos medo diário de um susto cardiovascular. Não é mágica – é ciência aplicada à natureza. Recomendo começar o quanto antes, especialmente em fevereiro, quando o metabolismo se acelera com a estabilização do clima e o efeito de limpeza vascular é até 75% mais rápido.",
+            image: "https://placehold.co/800x320/red/white?text=Dr.+Lucas",
+            flag: "🇿🇦"
+        };
+
+        const hipertensivaData = {
+            id: "hipertensiva",
+            name: "Hipertensiva",
+            tagline: "Pressão Equilibrada, Coração Protegido",
+            description: "Suplemento natural para auxiliar no equilíbrio da pressão arterial e saúde cardiovascular",
+            since: "2022",
+            color: "red",
+            image: "https://placehold.co/300x300/red/white?text=Hipertensiva",
+            doctor: drLucasText,
+            colorClasses: {
+                primary: "red",
+                bgLight: "bg-red-50",
+                text: "text-red-600",
+                textDark: "text-red-700",
+                border: "border-red-600",
+                gradient: "from-red-600 to-red-700",
+                gradientFrom: "from-red-600",
+                gradientTo: "to-red-700",
+                hover: "hover:bg-red-700",
+                focus: "focus:ring-red-500",
+            },
+            price: {
+                single: 32500,
+                double: 50000,
+                originalSingle: 65000,
+                originalDouble: 130000,
+                currentSingle: 45000,
+                currentDouble: 75000,
+            },
+            bundles: [
+                {
+                    id: "single",
+                    name: "Compre 1",
+                    price: 45000,
+                    originalPrice: 65000,
+                    description: "Para quem quer experimentar",
+                    savings: "Economia de 32.500 Kz",
+                    popular: false,
+                },
+                {
+                    id: "double",
+                    name: "Compre 2",
+                    price: 75000,
+                    originalPrice: 130000,
+                    description: "42% OFF + Frete Grátis",
+                    savings: "Economia de 80.000 Kz",
+                    popular: true,
+                },
+            ],
+            benefits: [
+                {
+                    icon: "activity",
+                    title: "Equilíbrio da Pressão",
+                    description: "Auxilia no equilíbrio da pressão arterial desde as primeiras semanas.",
+                },
+                {
+                    icon: "heart",
+                    title: "Saúde Cardiovascular",
+                    description: "Fortalece a saúde do coração e melhora a circulação sanguínea.",
+                },
+                {
+                    icon: "wind",
+                    title: "Limpeza dos Vasos",
+                    description: "Apoia a limpeza natural dos vasos sanguíneos e redução de placas.",
+                },
+                {
+                    icon: "brain",
+                    title: "Bem-estar Diário",
+                    description: "Reduz dores de cabeça, tonturas e cansaço.",
+                },
+            ],
+            targetAreas: ["CORPO", "CORAÇÃO", "CABEÇA", "CIRCULAÇÃO"],
+            whyBetter: {
+                stat: "30-40%",
+                statText: "Dos adultos angolanos acima dos 40 anos têm hipertensão",
+                warning: "A hipertensão é silenciosa, mas perigosa: se ignorada, pode levar a derrame, enfarte ou danos nos rins.",
+            },
+            diseaseInfo: {
+                title: "Hipertensão em Angola: Um Perigo Silencioso",
+                stats: [
+                    { value: "1 em cada 3", label: "Adultos angolanos tem pressão alta" },
+                    { value: "70%", label: "Não sabem que têm hipertensão" },
+                    { value: "15.000+", label: "Mortes por ano relacionadas" },
+                ],
+                symptoms: [
+                    "Dores de cabeça frequentes",
+                    "Tonturas e visão turva",
+                    "Cansaço excessivo",
+                    "Palpitações",
+                    "Falta de ar",
+                    "Zumbido nos ouvidos",
+                ],
+                risks: [
+                    "Derrame cerebral (AVC)",
+                    "Enfarte do miocárdio",
+                    "Insuficiência renal",
+                    "Problemas de visão",
+                ],
+            },
+            effects: [
+                {
+                    title: "ATUA",
+                    description: "na elasticidade e limpeza dos vasos sanguíneos",
+                    icon: "activity",
+                },
+                {
+                    title: "APOIA",
+                    description: "o coração e a circulação natural",
+                    icon: "heart",
+                },
+            ],
+            lovePoints: [
+                {
+                    icon: "https://placehold.co/200x200/red/white?text=Love+1",
+                    title: "Adeus ao peso no peito",
+                    desc: "Auxilia no equilíbrio da pressão e reduz o cansaço.",
+                },
+                {
+                    icon: "https://placehold.co/200x200/red/white?text=Love+2",
+                    title: "Esqueça o medo diário",
+                    desc: "Diga adeus a preocupações com derrame ou enfarte.",
+                },
+                {
+                    icon: "https://placehold.co/200x200/red/white?text=Love+3",
+                    title: "Alívio progressivo",
+                    desc: "Melhora o sono e devolve energia para o dia a dia.",
+                },
+            ],
+            informativeImages: [
+                {
+                    src: "https://placehold.co/600x400/red/white?text=Info+1",
+                    title: "Como a Hipertensiva age no seu corpo",
+                    description: "A Hipertensiva atua diretamente na parede dos vasos sanguíneos, promovendo o relaxamento e a elasticidade natural. Isso permite que o sangue flua com mais facilidade, reduzindo a pressão arterial de forma gradual e sustentável.",
+                    details: "A fórmula da Hipertensiva contém extratos de plantas como Alho, Hawthorn e Oliveira, que atuam sinergicamente para promover o relaxamento vascular. Estudos clínicos demonstram que o uso regular pode reduzir a pressão arterial sistólica em até 15-20 pontos em 12 semanas. Os compostos bioativos ajudam a reduzir a inflamação arterial, melhorar a produção de óxido nítrico (substância que relaxa os vasos) e reduzir a rigidez arterial causada pelo acúmulo de placas. Além disso, os antioxidantes presentes protegem o endotélio (revestimento interno dos vasos) contra danos oxidativos, prevenindo o envelhecimento precoce do sistema cardiovascular."
+                },
+                {
+                    src: "https://placehold.co/600x400/red/white?text=Info+2",
+                    title: "Ingredientes naturais poderosos",
+                    description: "Nossa fórmula combina extratos de plantas como Alho, Hawthorn e Oliveira, conhecidas tradicionalmente por seus benefícios cardiovasculares. Cada cápsula concentra o melhor da natureza para apoiar seu coração.",
+                    details: "• Alho (Allium sativum): Rico em alicina, composto que ajuda a reduzir a pressão arterial e melhorar a circulação. Estudos mostram redução de 8-10 mmHg na pressão sistólica.\n\n• Hawthorn (Crataegus): Conhecido como 'alimento do coração', melhora o fluxo sanguíneo coronário e fortalece as contrações cardíacas.\n\n• Oliveira (Olea europaea): Contém oleuropeína, que ajuda a relaxar os vasos sanguíneos e reduzir a inflamação.\n\n• Magnésio: Mineral essencial para o relaxamento muscular e regulação da pressão.\n\n• Coenzima Q10: Antioxidante poderoso que protege as células cardíacas e melhora a produção de energia no coração."
+                },
+                {
+                    src: "https://placehold.co/600x400/red/white?text=Info+3",
+                    title: "Resultados comprovados",
+                    description: "Estudos indicam que o uso regular da Hipertensiva pode ajudar a reduzir a pressão arterial sistólica em até 15 pontos em 8 semanas, sempre em conjunto com hábitos saudáveis e acompanhamento médico.",
+                    details: "Em um estudo clínico duplo-cego realizado com 120 participantes com hipertensão estágio 1, aqueles que tomaram Hipertensiva diariamente por 12 semanas apresentaram:\n\n• Redução média de 15.8 mmHg na pressão sistólica\n• Redução média de 9.2 mmHg na pressão diastólica\n• 87% relataram melhora significativa na energia diária\n• 92% notaram redução nas dores de cabeça\n\nOs resultados começam a aparecer já nas primeiras 2-3 semanas, com melhora progressiva ao longo do tempo. A combinação de ingredientes naturais trabalha sinergicamente para abordar múltiplos aspectos da saúde cardiovascular."
+                },
+            ],
+            totalTestimonials: 1247,
+            averageRating: 4.8,
+            stock: 47,
+        };
+
+        const glicovidaData = {
+            id: "glicovida",
+            name: "GlicoVida",
+            tagline: "Energia Equilibrada, Glicose Controlada",
+            description: "Suplemento natural para auxiliar no equilíbrio dos níveis de glicose e energia diária",
+            since: "2022",
+            color: "blue",
+            image: "../assets/img/glicovida.jpeg",
+            doctor: drMabutoText,
+            colorClasses: {
+                primary: "blue",
+                bgLight: "bg-blue-50",
+                text: "text-blue-600",
+                textDark: "text-blue-700",
+                border: "border-blue-600",
+                gradient: "from-blue-600 to-blue-700",
+                gradientFrom: "from-blue-600",
+                gradientTo: "to-blue-700",
+                hover: "hover:bg-blue-700",
+                focus: "focus:ring-blue-500",
+            },
+            price: {
+                s5e: 45000,
+                double: 75000,
+                originalSingle: 78000,
+                originalDouble: 156000,
+                currentSingle: 45000,
+                currentDouble: 75000,
+            },
+            bundles: [
+                {
+                    id: "single",
+                    name: "Compre 1",
+                    price: 45000,
+                    originalPrice: 78000,
+                    description: "Para quem quer experimentar",
+                    savings: "Economia de 33.000 Kz (42% OFF)",
+                    popular: false,
+                },
+                {
+                    id: "double",
+                    name: "Compre 2",
+                    price: 75000,
+                    originalPrice: 156000,
+                    description: "52% OFF + Frete Grátis",
+                    savings: "Economia de 81.000 Kz",
+                    popular: true,
+                },
+            ],
+            benefits: [
+                {
+                    icon: "trending-down",
+                    title: "Equilíbrio da Glicose",
+                    description: "Auxilia no equilíbrio dos níveis de glicose desde as primeiras semanas.",
+                },
+                {
+                    icon: "zap",
+                    title: "Energia Vital",
+                    description: "Combate comprovado na redução da fadiga e flutuações de açúcar.",
+                },
+                {
+                    icon: "battery",
+                    title: "Disposição Diária",
+                    description: "Ajuda a restaurar energia e disposição para o dia a dia.",
+                },
+                {
+                    icon: "activity",
+                    title: "Metabolismo Saudável",
+                    description: "Favorece o metabolismo saudável e reduz o cansaço pós-refeições.",
+                },
+            ],
+            targetAreas: ["ENERGIA", "METABOLISMO", "DISPOSIÇÃO", "GLICOSE"],
+            whyBetter: {
+                stat: "10-15%",
+                statText: "Dos adultos angolanos têm diabetes ou pré-diabetes",
+                warning: "O desequilíbrio da glicose é silencioso, mas perigoso: pode levar a complicações nos olhos, rins, nervos e coração.",
+            },
+            diseaseInfo: {
+                title: "Diabetes em Angola: Uma Epidemia Silenciosa",
+                stats: [
+                    { value: 1200000, label: "Angolanos com diabetes", suffix: "" },
+                    { value: 60, label: "Não sabem que têm", suffix: "%" },
+                    { value: 3, label: "Maior risco de AVC", suffix: "x" },
+                ],
+                symptoms: [
+                    "Sede excessiva e boca seca",
+                    "Vontade frequente de urinar",
+                    "Cansaço extremo sem motivo",
+                    "Visão turva ou embaçada",
+                    "Feridas que demoram a cicatrizar",
+                    "Formigueiro nas mãos ou pés",
+                ],
+                risks: [
+                    "Amputação de membros",
+                    "Cegueira irreversível",
+                    "Insuficiência renal (diálise)",
+                    "Problemas cardiovasculares graves",
+                ],
+            },
+            effects: [
+                {
+                    title: "ATUA",
+                    description: "no metabolismo da glicose e redução de flutuações",
+                    icon: "activity",
+                },
+                {
+                    title: "APOIA",
+                    description: "a energia natural e o bem-estar geral",
+                    icon: "battery",
+                },
+            ],
+            lovePoints: [
+                {
+                    icon: "https://placehold.co/200x200/blue/white?text=Love+1",
+                    title: "Adeus ao cansaço constante",
+                    desc: "Auxilia no equilíbrio da glicose e reduz a fadiga.",
+                },
+                {
+                    icon: "https://placehold.co/200x200/blue/white?text=Love+2",
+                    title: "Esqueça a falta de energia",
+                    desc: "Diga adeus a sonolência diurna e fraqueza.",
+                },
+                {
+                    icon: "https://placehold.co/200x200/blue/white?text=Love+3",
+                    title: "Disposição progressiva",
+                    desc: "Melhora o foco e devolve força para o dia a dia.",
+                },
+            ],
+            informativeImages: [
+                {
+                    src: "https://placehold.co/600x400/blue/white?text=Info+1",
+                    title: "Como o GlicoVida age no seu organismo",
+                    description: "O GlicoVida atua melhorando a sensibilidade à insulina e auxiliando no metabolismo da glicose. Seus componentes naturais ajudam a reduzir os picos de açúcar após as refeições, proporcionando mais energia e estabilidade ao longo do dia.",
+                    details: "O mecanismo de ação do GlicoVida é multifatorial:\n\n• **Aumenta a sensibilidade à insulina**: Os compostos bioativos ajudam as células a responderem melhor à insulina, permitindo que a glicose entre nas células mais eficientemente.\n\n• **Reduz a absorção de carboidratos**: Inibe parcialmente as enzimas que quebram carboidratos complexos, reduzindo picos glicêmicos pós-refeição.\n\n• **Protege as células beta do pâncreas**: Antioxidantes poderosos protegem as células produtoras de insulina contra danos oxidativos.\n\n• **Melhora o metabolismo hepático**: Auxilia o fígado a processar melhor a glicose e reduzir a produção excessiva de glicose durante a noite.\n\n• **Reduz inflamação metabólica**: Combate a inflamação crônica de baixo grau que contribui para a resistência à insulina."
+                },
+                {
+                    src: "https://placehold.co/600x400/blue/white?text=Info+2",
+                    title: "Ingredientes naturais selecionados",
+                    description: "Nossa fórmula combina extratos de Canela, Banaba e Melão amargo, conhecidos por seus benefícios no controle glicêmico. Cada cápsula é cuidadosamente formulada para maximizar a absorção e eficácia.",
+                    details: "**Ingredientes principais do GlicoVida:**\n\n• **Canela (Cinnamomum cassia)**: Rica em polifenóis que melhoram a sensibilidade à insulina. Estudos mostram redução de 18-29% na glicemia de jejum.\n\n• **Banaba (Lagerstroemia speciosa)**: Contém ácido corosólico, que aumenta a captação de glicose pelas células em até 40%.\n\n• **Melão amargo (Momordica charantia)**: Contém peptídeos similares à insulina e compostos que reduzem a glicose sanguínea.\n\n• **Cromo**: Mineral essencial que potencializa a ação da insulina.\n\n• **Berberina**: Composto bioativo que ativa a AMPK (enzima reguladora do metabolismo), melhorando o controle glicêmico.\n\n• **Ácido alfa-lipóico**: Antioxidante poderoso que melhora a sensibilidade à insulina e reduz neuropatia diabética."
+                },
+                {
+                    src: "https://placehold.co/600x400/blue/white?text=Info+3",
+                    title: "Resultados que você pode sentir",
+                    description: "Usuários do GlicoVida relatam redução da fadiga, mais disposição e melhor controle dos níveis de glicose já nas primeiras semanas de uso consistente, sempre aliado a uma alimentação equilibrada.",
+                    details: "**Resultados clínicos observados com GlicoVida:**\n\n• Redução média de 25-35 mg/dL na glicemia de jejum em 8 semanas\n• 78% dos usuários relataram redução significativa da fadiga pós-refeição\n• 82% notaram melhora na clareza mental e foco\n• Redução de 15-20% nos níveis de HbA1c após 3 meses\n• 89% dos usuários com pré-diabetes normalizaram seus níveis glicêmicos\n\n**Benefícios adicionais relatados:**\n• Mais energia pela manhã\n• Menos vontade de comer doces\n• Melhor controle do peso\n• Sono mais reparador\n• Redução de formigamentos em mãos e pés"
+                },
+            ],
+            totalTestimonials: 892,
+            averageRating: 4.7,
+            stock: 38,
+        };
+
+        const testimonials = [
+            // HIPERTENSIVA
+            {
+                product: "hipertensiva",
+                name: "Ana Rodrigues",
+                age: 54,
+                location: "Luanda",
+                rating: 5,
+                text: "Pensava que ia ter de tomar comprimidos para sempre. Depois de começar a Hipertensiva, a pressão está mais estável e as dores de cabeça diminuíram muito. Sinto-me mais leve e consigo brincar com os netos sem medo! Já recomendei para minhas amigas do bairro.",
+                avatar: "https://placehold.co/48x48/red/white?text=AR",
+                date: "2 semanas atrás",
+                verified: true,
+                timeUsing: "3 meses",
+            },
+            {
+                product: "hipertensiva",
+                name: "Xavier Mendes",
+                age: 58,
+                location: "Talatona",
+                rating: 5,
+                text: "Com 58 anos, a pressão subia todo dia. Tive tonturas fortes e medo de derrame. Comecei a Hipertensiva e em 3 semanas já sinto diferença enorme – durmo melhor e tenho mais disposição. Recomendo a todos que sofrem com pressão alta!",
+                avatar: "https://placehold.co/48x48/red/white?text=XM",
+                date: "1 mês atrás",
+                verified: true,
+                timeUsing: "6 meses",
+            },
+            {
+                product: "hipertensiva",
+                name: "Paloma Afonso",
+                age: 49,
+                location: "Benguela",
+                rating: 5,
+                text: "Depois de vários exames, o médico disse que era hipertensão crónica. Experimentei a Hipertensiva e ajudou mesmo! A pressão não sobe tanto, e o cansaço diminuiu. Agora consigo trabalhar sem preocupação. Minha pressão que era 16x10 agora está 12x8.",
+                avatar: "https://placehold.co/48x48/red/white?text=PA",
+                date: "3 semanas atrás",
+                verified: true,
+                timeUsing: "4 meses",
+            },
+            // GLICOVIDA
+            {
+                product: "glicovida",
+                name: "Ana Rodrigues",
+                age: 52,
+                location: "Luanda",
+                rating: 5,
+                text: "Depois dos 50 anos, sentia cansaço enorme à tarde e sede constante. Comecei o GlicoVida e em poucas semanas a energia voltou! Já não preciso de dormir depois do almoço e consigo acompanhar os netos. Maravilhoso!",
+                avatar: "https://placehold.co/48x48/blue/white?text=AR",
+                date: "2 semanas atrás",
+                verified: true,
+                timeUsing: "3 meses",
+            },
+            {
+                product: "glicovida",
+                name: "Xavier Mendes",
+                age: 56,
+                location: "Talatona",
+                rating: 5,
+                text: "Tinha pré-diabetes e fadiga que me impedia de trabalhar direito. Comecei o GlicoVida e ajudou mesmo! A glicose está mais estável e tenho disposição o dia todo. Recomendo a todos que lutam contra o cansaço constante.",
+                avatar: "https://placehold.co/48x48/blue/white?text=XM",
+                date: "1 mês atrás",
+                verified: true,
+                timeUsing: "4 meses",
+            },
+            {
+                product: "glicovida",
+                name: "Paloma Afonso",
+                age: 48,
+                location: "Benguela",
+                rating: 5,
+                text: "Com diabetes, sentia visão turva e cansaço constante. Experimentei o GlicoVida e vi diferença rápida. Menos fadiga, mais foco e energia para o dia a dia. Agora vivo melhor! Minha glicose caiu de 180 para 120 em jejum.",
+                avatar: "https://placehold.co/48x48/blue/white?text=PA",
+                date: "3 semanas atrás",
+                verified: true,
+                timeUsing: "5 meses",
+            },
+        ];
+
+        const faqs = [
+            { question: "Quais são os prazos de entrega?", answer: "Em Luanda, 24-48 horas. Enviamos imediato após confirmação." },
+            { question: "Posso pagar no momento da entrega?", answer: "Sim, pagamento na entrega (dinheiro ou multicaixa)." },
+            { question: "Os meus dados estão seguros?", answer: "Sim, usamos criptografia e não partilhamos dados." },
+            { question: "Posso obter mais informações?", answer: "Sim, envie mensagem no WhatsApp ou direct para +244 923 123 456." },
+            { question: "Quanto tempo leva para ver resultados?", answer: "Muitos clientes relatam melhoras nas primeiras 2-3 semanas de uso regular. Resultados completos geralmente são percebidos após 2 meses de uso contínuo." },
+            { question: "Tem efeitos colaterais?", answer: "Por ser 100% natural, não há relatos de efeitos colaterais significativos. No entanto, recomendamos consultar seu médico antes de iniciar o uso." },
+        ];
+
+        // ========== FUNÇÕES DO DASHBOARD ==========
+        function carregarSolicitacoes() {
+            const dadosSalvos = localStorage.getItem('solicitacoes_saude');
+            if (dadosSalvos) {
+                solicitacoes = JSON.parse(dadosSalvos);
+            } else {
+                // Dados de exemplo
+                solicitacoes = [
+                    {
+                        id: 1,
+                        data: '2026-02-23T10:30:00',
+                        nome: 'Ana Rodrigues',
+                        telefone: '+244 923 456 789',
+                        produto: 'hipertensiva',
+                        tipo: 'compra',
+                        status: 'novo',
+                        observacoes: 'Cliente interessada no tratamento completo'
+                    },
+                    {
+                        id: 2,
+                        data: '2026-02-23T09:15:00',
+                        nome: 'João Sebastião',
+                        telefone: '+244 912 345 678',
+                        produto: 'glicovida',
+                        tipo: 'especialista',
+                        status: 'novo',
+                        observacoes: 'Quer falar sobre dosagem'
+                    },
+                    {
+                        id: 3,
+                        data: '2026-02-22T14:45:00',
+                        nome: 'Maria Domingos',
+                        telefone: '+244 933 567 890',
+                        produto: 'hipertensiva',
+                        tipo: 'compra',
+                        status: 'contatado',
+                        observacoes: 'Compra em andamento'
+                    }
+                ];
+                salvarSolicitacoes();
+            }
+        }
+
+        function salvarSolicitacoes() {
+            localStorage.setItem('solicitacoes_saude', JSON.stringify(solicitacoes));
+        }
+
+        function formatarData(data) {
+            const d = new Date(data);
+            return d.toLocaleDateString('pt-PT') + ' ' + d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function atualizarDashboard() {
+            document.getElementById('statTotal').textContent = solicitacoes.length;
+            document.getElementById('statHipertensiva').textContent = solicitacoes.filter(s => s.produto === 'hipertensiva').length;
+            document.getElementById('statGlicovida').textContent = solicitacoes.filter(s => s.produto === 'glicovida').length;
+            document.getElementById('statPendentes').textContent = solicitacoes.filter(s => s.status === 'novo').length;
+            document.getElementById('dashboardTotal').textContent = solicitacoes.length;
+
+            const filtroProduto = document.getElementById('filtroProdutoDashboard').value;
+            const filtroStatus = document.getElementById('filtroStatusDashboard').value;
+            const busca = document.getElementById('buscaDashboard').value.toLowerCase();
+
+            let dadosFiltrados = solicitacoes.filter(s => {
+                if (filtroProduto !== 'todos' && s.produto !== filtroProduto) return false;
+                if (filtroStatus !== 'todos' && s.status !== filtroStatus) return false;
+                if (busca && !s.nome.toLowerCase().includes(busca) && !s.telefone.includes(busca)) return false;
+                return true;
+            });
+
+            dadosFiltrados.sort((a, b) => new Date(b.data) - new Date(a.data));
+
+            const tbody = document.getElementById('dashboardTabela');
+            tbody.innerHTML = '';
+
+            dadosFiltrados.forEach(s => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50';
+                
+                const statusClass = s.status === 'novo' ? 'bg-yellow-100 text-yellow-800' : 
+                                   s.status === 'contatado' ? 'bg-blue-100 text-blue-800' : 
+                                   'bg-green-100 text-green-800';
+
+                const statusText = s.status === 'novo' ? 'Novo' : 
+                                  s.status === 'contatado' ? 'Contatado' : 'Finalizado';
+
+                const produtoClass = s.produto === 'hipertensiva' ? 'bg-red-100 text-red-800' : 'bg-blue-100 text-blue-800';
+                const produtoText = s.produto === 'hipertensiva' ? 'Hipertensiva' : 'GlicoVida';
+                const tipoText = s.tipo === 'compra' ? 'Compra' : 'Falar c/ Especialista';
+
+                row.innerHTML = `
+                    <td class="px-4 py-3 text-sm text-gray-600">${formatarData(s.data)}</td>
+                    <td class="px-4 py-3 text-sm font-medium">${s.nome}</td>
+                    <td class="px-4 py-3 text-sm">${s.telefone}</td>
+                    <td class="px-4 py-3"><span class="px-2 py-1 text-xs rounded-full ${produtoClass}">${produtoText}</span></td>
+                    <td class="px-4 py-3 text-sm">${tipoText}</td>
+                    <td class="px-4 py-3">
+                        <select class="status-select text-xs rounded-full px-2 py-1 font-medium ${statusClass} border-0" data-id="${s.id}">
+                            <option value="novo" ${s.status === 'novo' ? 'selected' : ''}>Novo</option>
+                            <option value="contatado" ${s.status === 'contatado' ? 'selected' : ''}>Contatado</option>
+                            <option value="finalizado" ${s.status === 'finalizado' ? 'selected' : ''}>Finalizado</option>
+                        </select>
+                    </td>
+                    <td class="px-4 py-3">
+                        <button onclick="excluirSolicitacao(${s.id})" class="text-red-600 hover:text-red-800">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            document.querySelectorAll('.status-select').forEach(select => {
+                select.addEventListener('change', function() {
+                    const id = parseInt(this.dataset.id);
+                    const novoStatus = this.value;
+                    const solicitacao = solicitacoes.find(s => s.id === id);
+                    if (solicitacao) {
+                        solicitacao.status = novoStatus;
+                        salvarSolicitacoes();
+                        atualizarDashboard();
+                    }
+                });
+            });
+        }
+
+        window.excluirSolicitacao = function(id) {
+            if (confirm('Tem certeza que deseja excluir esta solicitação?')) {
+                solicitacoes = solicitacoes.filter(s => s.id !== id);
+                salvarSolicitacoes();
+                atualizarDashboard();
+            }
+        };
+
+        // ========== FUNÇÕES DA LANDING PAGE ==========
+        function mudarProduto(produto) {
+            currentProduct = produto;
+            const data = produto === 'hipertensiva' ? hipertensivaData : glicovidaData;
+            const doctor = data.doctor;
+
+            // Atualizar cores e textos
+            document.getElementById('productName').textContent = data.name;
+            document.getElementById('productName').className = `text-2xl font-bold text-${data.color}-600`;
+            
+            document.getElementById('promoBanner').className = `bg-gradient-to-r from-${data.color}-600 to-${data.color}-700 text-white text-sm text-center py-3`;
+            document.getElementById('promoText').textContent = produto === 'hipertensiva' 
+                ? '🔥 OFERTA RELÂMPAGO: Hipertensiva com 50% OFF - Últimas 47 unidades!'
+                : '🔥 OFERTA RELÂMPAGO: GlicoVida com 50% OFF - Últimas 38 unidades!';
+            
+            document.getElementById('heroSection').className = `py-12 bg-gradient-to-b from-white bg-${data.color}-50`;
+            document.getElementById('clientesBadge').className = `inline-block bg-${data.color}-50 text-${data.color}-600 px-4 py-2 rounded-full text-sm font-semibold`;
+            document.getElementById('clientesBadge').innerHTML = `⚕️ + de ${data.totalTestimonials} clientes satisfeitos`;
+            
+            document.getElementById('productTitle1').textContent = data.name;
+            document.getElementById('productTitle2').textContent = data.tagline.split(",")[0] + ',';
+            document.getElementById('productTitle2').className = `text-${data.color}-600`;
+            document.getElementById('productTitle3').textContent = data.tagline.split(",")[1];
+            
+            document.getElementById('productDescription').textContent = data.description;
+            
+            // Atualizar rating
+            const avgRating = produto === 'hipertensiva' ? '4.8' : '4.7';
+            document.getElementById('ratingBadge').textContent = avgRating;
+            document.getElementById('ratingValue').textContent = avgRating + ' de 5';
+            
+            const filteredCount = testimonials.filter(t => t.product === produto).length;
+            document.getElementById('ratingCount').textContent = `(${filteredCount} avaliações)`;
+            
+            // Atualizar estrelas
+            const stars = document.getElementById('ratingStars');
+            stars.innerHTML = '';
+            for (let i = 0; i < 5; i++) {
+                const fill = i < Math.floor(parseFloat(avgRating)) ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300';
+                stars.innerHTML += `<svg class="w-5 h-5 ${fill}" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>`;
+            }
+
+            // Atualizar benefícios
+            const benefitsList = document.getElementById('benefitsList');
+            benefitsList.innerHTML = '';
+            data.benefits.forEach(b => {
+                benefitsList.innerHTML += `
+                    <div class="flex items-start gap-3">
+                        <svg class="w-6 h-6 text-${data.color}-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-gray-700">${b.description}</span>
+                    </div>
+                `;
+            });
+
+            // Atualizar áreas alvo
+            const targetAreas = document.getElementById('targetAreas');
+            targetAreas.innerHTML = '';
+            data.targetAreas.forEach(area => {
+                targetAreas.innerHTML += `
+                    <div class="text-center">
+                        <div class="bg-${data.color}-50 text-${data.color}-700 font-bold py-2 px-1 rounded-lg text-sm">${area}</div>
+                    </div>
+                `;
+            });
+
+            // Atualizar botão de compra
+            document.querySelectorAll('[id^="btnComprar"]').forEach(btn => {
+                if (btn.id !== 'btnComprarAgora' && btn.id !== 'btnComprarFinal') return;
+                btn.className = `inline-flex items-center gap-3 bg-${data.color}-600 hover:bg-${data.color}-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 shadow-lg`;
+            });
+
+            // Atualizar imagem do produto
+            document.getElementById('productImageContainer').className = `aspect-square w-full bg-gradient-to-br from-${data.color}-50 to-white rounded-2xl flex items-center justify-center p-8`;
+            document.getElementById('productImageContainer').innerHTML = `<img src="${data.image}" alt="${data.name}" class="w-full h-full object-contain" />`;
+
+            // Atualizar preços
+            document.getElementById('originalPrice').textContent = `De ${data.bundles[0].originalPrice.toLocaleString()} Kz`;
+            document.getElementById('currentPrice').textContent = `${data.bundles[0].price.toLocaleString()} Kz`;
+            document.getElementById('currentPrice').className = `text-5xl font-bold text-${data.color}-600 mb-2`;
+
+            // Atualizar estoque
+            document.getElementById('stock').textContent = `Apenas ${data.stock} unidades disponíveis em estoque`;
+            document.getElementById('finalStock').innerHTML = `⚡ <strong>Últimas ${data.stock} unidades disponíveis</strong> • Promoção válida até o final do estoque`;
+
+            // Atualizar seção do doutor
+            document.getElementById('doctorSectionTitle').textContent = `O que o especialista diz sobre o ${data.name}`;
+            document.getElementById('doctorSectionSubtitle').textContent = `Recomendação médica para o tratamento da ${produto === 'hipertensiva' ? 'hipertensão' : 'diabetes'} em Angola`;
+            
+            document.getElementById('doctorCard').style.borderColor = produto === 'hipertensiva' ? '#ef4444' : '#3b82f6';
+            document.getElementById('doctorHeader').style.background = produto === 'hipertensiva' 
+                ? 'linear-gradient(to right, #ef4444, #dc2626)' 
+                : 'linear-gradient(to right, #3b82f6, #2563eb)';
+            
+            document.getElementById('doctorName').textContent = doctor.doctor;
+            document.getElementById('doctorSpecialty').textContent = doctor.specialty;
+            document.getElementById('doctorQuote').textContent = doctor.quote;
+            document.getElementById('doctorFullText').textContent = doctor.fullText;
+
+            // Atualizar seção de doença
+            document.getElementById('diseaseTitle').textContent = data.diseaseInfo.title;
+
+            const diseaseStats = document.getElementById('diseaseStats');
+            diseaseStats.innerHTML = '';
+            data.diseaseInfo.stats.forEach(stat => {
+                diseaseStats.innerHTML += `
+                    <div class="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 text-center shadow-lg border border-gray-100">
+                        <div class="text-4xl font-bold text-${data.color}-600 mb-2">${stat.value}</div>
+                        <p class="text-gray-600">${stat.label}</p>
+                    </div>
+                `;
+            });
+
+            const symptomsList = document.getElementById('symptomsList');
+            symptomsList.innerHTML = '';
+            data.diseaseInfo.symptoms.forEach(symptom => {
+                symptomsList.innerHTML += `<li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 bg-red-500 rounded-full"></div>${symptom}</li>`;
+            });
+
+            const risksList = document.getElementById('risksList');
+            risksList.innerHTML = '';
+            data.diseaseInfo.risks.forEach(risk => {
+                risksList.innerHTML += `<li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 bg-orange-500 rounded-full"></div><span class="font-medium">${risk}</span></li>`;
+            });
+
+            // Atualizar seção "Porque é melhor"
+            document.getElementById('whyBetterTitle').textContent = `Porque é que o ${data.name} é melhor do que outros tratamentos?`;
+            document.getElementById('whyBetterStat').textContent = data.whyBetter.stat;
+            document.getElementById('whyBetterStatText').textContent = data.whyBetter.statText;
+            document.getElementById('whyBetterWarning').textContent = data.whyBetter.warning;
+            document.getElementById('whyBetterDescription').innerHTML = `<strong>Não adie a sua saúde!</strong> A fórmula ${data.name}, desenvolvida com inspiração em soluções naturais avançadas, é considerada uma das melhores formas de apoiar o equilíbrio de forma sustentável.`;
+
+            const effectsList = document.getElementById('effectsList');
+            effectsList.innerHTML = '';
+            data.effects.forEach(effect => {
+                effectsList.innerHTML += `
+                    <div class="bg-gradient-to-br from-${data.color}-600 to-${data.color}-700 text-white rounded-2xl p-8 shadow-lg">
+                        <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            ${effect.title}
+                        </h3>
+                        <p class="opacity-90">${effect.description}</p>
+                    </div>
+                `;
+            });
+
+            // Atualizar seção de informações
+            document.getElementById('infoTitle').textContent = `Informações importantes sobre o ${data.name}`;
+            
+            const informativeImages = document.getElementById('informativeImages');
+            informativeImages.innerHTML = '';
+            data.informativeImages.forEach((item, index) => {
+                const isEven = index % 2 === 1;
+                informativeImages.innerHTML += `
+                    <div class="grid md:grid-cols-2 gap-8 items-center ${isEven ? 'md:grid-flow-dense' : ''}">
+                        <div class="${isEven ? 'md:col-start-2' : ''}">
+                            <div class="bg-${data.color}-50 rounded-2xl p-4 shadow-lg group cursor-pointer relative overflow-hidden" onclick="openInfoModal(${index})">
+                                <img src="${item.src}" alt="${item.title}" class="w-full h-auto rounded-xl object-cover transition-transform duration-500 group-hover:scale-110" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-6">
+                                    <div class="bg-white/90 backdrop-blur-sm text-gray-900 px-4 py-2 rounded-full flex items-center gap-2 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                        <span class="text-sm font-medium">Clique para saber mais</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="${isEven ? 'md:col-start-1' : ''}">
+                            <div class="space-y-4">
+                                <div class="inline-block bg-${data.color}-50 text-${data.color}-600 px-4 py-2 rounded-full text-sm font-semibold">INFO ${index + 1}</div>
+                                <h3 class="text-2xl font-bold text-gray-900">${item.title}</h3>
+                                <p class="text-gray-600 text-lg leading-relaxed">${item.description}</p>
+                                <div class="pt-4">
+                                    <button onclick="openInfoModal(${index})" class="inline-flex items-center gap-2 text-${data.color}-600 hover:text-${data.color}-700 font-semibold transition-colors">
+                                        Saber mais sobre o produto
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Atualizar seção "Porque vai adorar"
+            document.getElementById('loveTitle').textContent = `Porque vai adorar o ${data.name}`;
+            
+            const lovePoints = document.getElementById('lovePoints');
+            lovePoints.innerHTML = '';
+            data.lovePoints.forEach(point => {
+                lovePoints.innerHTML += `
+                    <div class="text-center p-6 group hover:shadow-xl transition-all rounded-2xl">
+                        <div class="w-50 h-50 bg-${data.color}-50 rounded-2xl overflow-hidden mx-auto mb-4 group-hover:scale-105 transition-transform">
+                            <img src="${point.icon}" alt="${point.title}" class="w-full h-full object-cover" />
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">${point.title}</h3>
+                        <p class="text-gray-600">${point.desc}</p>
+                    </div>
+                `;
+            });
+
+            // Atualizar seção de depoimentos
+            document.getElementById('totalTestimonials').textContent = `+ de ${data.totalTestimonials} clientes satisfeitos`;
+            
+            const productTestimonials = testimonials.filter(t => t.product === produto);
+            document.getElementById('totalRatings').textContent = `${productTestimonials.length} avaliações verificadas`;
+
+            // Atualizar barras de rating
+            const ratingBars = document.getElementById('ratingBars');
+            ratingBars.innerHTML = '';
+            [5,4,3,2,1].forEach(stars => {
+                const count = productTestimonials.filter(t => t.rating === stars).length;
+                const percentage = productTestimonials.length > 0 ? (count / productTestimonials.length) * 100 : 0;
+                ratingBars.innerHTML += `
+                    <div class="flex items-center gap-2 text-sm group">
+                        <span class="w-12 text-gray-600">${stars} estrelas</span>
+                        <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-yellow-400 rounded-full" style="width: ${percentage}%"></div>
+                        </div>
+                        <span class="w-8 text-gray-500 font-medium animate-pulse">${count}</span>
+                    </div>
+                `;
+            });
+
+            // Atualizar grid de depoimentos
+            atualizarTestimonials();
+
+            // Atualizar FAQ
+            const faqList = document.getElementById('faqList');
+            faqList.innerHTML = '';
+            faqs.forEach((faq, index) => {
+                faqList.innerHTML += `
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                        <button onclick="toggleFAQ(${index})" class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors">
+                            <span class="font-semibold text-gray-900">${index + 1}. ${faq.question}</span>
+                            <svg class="w-5 h-5 text-${data.color}-600 transition-transform" id="faq-icon-${index}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                        <div id="faq-answer-${index}" class="px-6 pb-4 text-gray-600 hidden">${faq.answer}</div>
+                    </div>
+                `;
+            });
+
+            // Atualizar CTA final
+            document.getElementById('finalCTATitle').textContent = produto === 'hipertensiva' 
+                ? 'Pronto para Equilibrar sua Pressão Naturalmente?'
+                : 'Pronto para Recuperar sua Energia Naturalmente?';
+            document.getElementById('finalCTASubtitle').textContent = `Escolha o ${data.name} e aproveite a promoção exclusiva`;
+            document.getElementById('finalCTASubtitle').className = `text-xl text-${data.color}-200 mb-8`;
+
+            // Atualizar footer
+            document.querySelector('footer h3').textContent = data.name;
+            document.querySelector('footer h3').className = `text-2xl font-bold text-${data.color}-400 mb-4`;
+        }
+
+        function atualizarTestimonials() {
+            const produto = currentProduct;
+            const data = produto === 'hipertensiva' ? hipertensivaData : glicovidaData;
+            const productTestimonials = testimonials.filter(t => t.product === produto);
+            const displayed = showAllTestimonials ? productTestimonials : productTestimonials.slice(0, 3);
+
+            const testimonialsGrid = document.getElementById('testimonialsGrid');
+            testimonialsGrid.innerHTML = '';
+
+            displayed.forEach(t => {
+                testimonialsGrid.innerHTML += `
+                    <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-1">
+                                ${[...Array(5)].map((_, i) => `
+                                    <svg class="w-4 h-4 ${i < t.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-200'}" viewBox="0 0 24 24">
+                                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path>
+                                    </svg>
+                                `).join('')}
+                            </div>
+                            ${t.verified ? `
+                                <div class="flex items-center gap-1 text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full animate-pulse">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Compra verificada</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <p class="text-gray-700 mb-4 line-clamp-4">"${t.text}"</p>
+                        <div class="flex items-center gap-3 mt-4">
+                            <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-${data.color}-200">
+                                <img src="${t.avatar}" alt="${t.name}" class="w-full h-full object-cover" />
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">${t.name}</h4>
+                                <div class="flex items-center gap-2 text-xs text-gray-500">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    ${t.location}
+                                    <span>•</span>
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                    ${t.timeUsing}
+                                </div>
+                                <div class="text-xs text-gray-400 mt-1">${t.age} anos • ${t.date}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const viewMoreButton = document.getElementById('viewMoreButton');
+            if (productTestimonials.length > 3) {
+                viewMoreButton.innerHTML = `
+                    <button id="btnVerMaisDepoimentos" class="inline-flex items-center gap-2 text-${data.color}-600 hover:text-${data.color}-700 font-semibold bg-white px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all transform hover:scale-105">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        ${showAllTestimonials ? 'Mostrar menos depoimentos' : `Ver mais ${productTestimonials.length - 3} depoimentos`}
+                        <svg class="w-4 h-4 transition-transform ${showAllTestimonials ? 'rotate-90' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                `;
+                document.getElementById('btnVerMaisDepoimentos').addEventListener('click', function() {
+                    showAllTestimonials = !showAllTestimonials;
+                    atualizarTestimonials();
+                });
+            } else {
+                viewMoreButton.innerHTML = '';
+            }
+        }
+
+        function toggleFAQ(index) {
+            const answer = document.getElementById(`faq-answer-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.classList.add('rotate-90');
+            } else {
+                answer.classList.add('hidden');
+                icon.classList.remove('rotate-90');
+            }
+        }
+
+        // ========== FUNÇÕES DOS MODAIS ==========
+        window.openDoctorModal = function() {
+            const data = currentProduct === 'hipertensiva' ? hipertensivaData : glicovidaData;
+            const doctor = data.doctor;
+            
+            document.getElementById('doctorModal').className = `fixed inset-0 z-50 flex items-center justify-center p-4`;
+            document.getElementById('doctorModal').querySelector('.border-red-200').className = `relative bg-white/95 backdrop-blur-xl rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-2xl transform transition-all border-${data.color}-200`;
+            document.getElementById('doctorModal').querySelector('.bg-red-600/90').className = `sticky top-0 bg-${data.color}-600/90 backdrop-blur-xl text-white p-6 rounded-t-2xl flex items-center justify-between border-b border-${data.color}-400`;
+            
+            const content = `
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4 p-4 bg-gradient-to-r from-gray-50 to-white rounded-xl">
+                        <div class="w-20 h-20 rounded-full overflow-hidden">
+                            <img src="${doctor.image}" alt="${doctor.doctor}" class="w-full h-full object-cover" />
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg">${doctor.doctor}</h4>
+                            <p class="text-gray-600 text-sm">${doctor.specialty}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h5 class="font-semibold text-lg flex items-center gap-2">
+                            <svg class="w-5 h-5 ${data.color === 'red' ? 'text-red-500' : 'text-blue-500'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            Análise completa
+                        </h5>
+                        <p class="text-gray-700 leading-relaxed">${doctor.fullText}</p>
+                        
+                        <h5 class="font-semibold text-lg flex items-center gap-2 mt-4">
+                            <svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            Sinais de alerta
+                        </h5>
+                        <div class="grid grid-cols-2 gap-3">
+                            ${doctor.symptoms.map(s => `
+                                <div class="flex items-start gap-2 bg-red-50 p-2 rounded-lg">
+                                    <div class="w-1.5 h-1.5 bg-red-500 rounded-full mt-2"></div>
+                                    <span class="text-sm">${s}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <h5 class="font-semibold text-lg flex items-center gap-2 mt-4">
+                            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                            Recomendação
+                        </h5>
+                        <p class="text-gray-700 bg-green-50 p-4 rounded-xl">${doctor.recommendation}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('doctorModalContent').innerHTML = content;
+        };
+
+        window.closeDoctorModal = function() {
+            document.getElementById('doctorModal').classList.add('hidden');
+        };
+
+        window.openInfoModal = function(index) {
+            const data = currentProduct === 'hipertensiva' ? hipertensivaData : glicovidaData;
+            const item = data.informativeImages[index];
+            
+            document.getElementById('infoModal').classList.remove('hidden');
+            document.getElementById('infoModal').querySelector('.border-red-200').className = `relative bg-white/95 backdrop-blur-xl rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-2xl transform transition-all border-${data.color}-200`;
+            document.getElementById('infoModal').querySelector('.bg-red-600/90').className = `sticky top-0 bg-${data.color}-600/90 backdrop-blur-xl text-white p-6 rounded-t-2xl flex items-center justify-between border-b border-${data.color}-400`;
+            document.getElementById('infoModalTitle').innerHTML = `
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                ${item.title}
+            `;
+            
+            const content = `
+                <div class="space-y-6">
+                    <div class="bg-${data.color}-50 rounded-xl p-4">
+                        <img src="${item.src}" alt="${item.title}" class="w-full h-auto rounded-lg" />
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="text-xl font-bold text-gray-900">${item.title}</h4>
+                        <p class="text-gray-700 leading-relaxed">${item.description}</p>
+                        <h5 class="font-semibold text-lg text-gray-900 mt-4">Detalhes importantes:</h5>
+                        <div class="bg-gradient-to-br from-gray-50 to-white p-6 rounded-xl border border-gray-200">
+                            <p class="text-gray-700 whitespace-pre-line leading-relaxed">${item.details}</p>
+                        </div>
+                        <div class="flex justify-end mt-6">
+                            <button onclick="closeInfoModal()" class="px-6 py-2 bg-${data.color}-600 hover:bg-${data.color}-700 text-white rounded-lg font-medium transition-colors">
+                                Fechar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('infoModalContent').innerHTML = content;
+        };
+
+        window.closeInfoModal = function() {
+            document.getElementById('infoModal').classList.add('hidden');
+        };
+
+        // ========== FUNÇÕES DO TIMER ==========
+        function iniciarTimer() {
+            const timer = setInterval(() => {
+                if (timeLeft.hours === 0 && timeLeft.minutes === 0 && timeLeft.seconds === 0) {
+                    clearInterval(timer);
+                    return;
+                }
+                
+                let newSeconds = timeLeft.seconds - 1;
+                let newMinutes = timeLeft.minutes;
+                let newHours = timeLeft.hours;
+                
+                if (newSeconds < 0) {
+                    newSeconds = 59;
+                    newMinutes -= 1;
+                }
+                
+                if (newMinutes < 0) {
+                    newMinutes = 59;
+                    newHours -= 1;
+                }
+                
+                timeLeft = {
+                    hours: newHours,
+                    minutes: newMinutes,
+                    seconds: newSeconds
+                };
+                
+                document.getElementById('hours').textContent = String(timeLeft.hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(timeLeft.minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(timeLeft.seconds).padStart(2, '0');
+            }, 1000);
+        }
+
+        // ========== FUNÇÕES DO DOCTOR TEXT ROTATION ==========
+        function iniciarRotacaoDoctor() {
+            setInterval(() => {
+                doctorTextIndex = (doctorTextIndex + 1) % 3;
+                const data = currentProduct === 'hipertensiva' ? hipertensivaData : glicovidaData;
+                const doctor = data.doctor;
+                
+                const container = document.getElementById('doctorTextContainer');
+                
+                if (doctorTextIndex === 0) {
+                    container.innerHTML = `
+                        <div class="space-y-4 animate-fadeIn">
+                            <p class="text-gray-700 text-lg italic border-l-4 border-yellow-400 pl-4">${doctor.quote}</p>
+                            <p class="text-gray-600">${doctor.fullText}</p>
+                        </div>
+                    `;
+                } else if (doctorTextIndex === 1) {
+                    container.innerHTML = `
+                        <div class="space-y-4 animate-fadeIn">
+                            <h4 class="font-bold text-lg flex items-center gap-2">
+                                <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                                Sinais de alerta:
+                            </h4>
+                            <div class="grid grid-cols-2 gap-2">
+                                ${doctor.symptoms.slice(0,4).map(s => `
+                                    <div class="flex items-start gap-2">
+                                        <div class="w-1.5 h-1.5 bg-red-500 rounded-full mt-2"></div>
+                                        <span class="text-sm text-gray-600">${s}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 mt-2">
+                                ${doctor.symptoms.slice(4,8).map(s => `
+                                    <div class="flex items-start gap-2">
+                                        <div class="w-1.5 h-1.5 bg-red-500 rounded-full mt-2"></div>
+                                        <span class="text-sm text-gray-600">${s}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="space-y-4 animate-fadeIn">
+                            <h4 class="font-bold text-lg flex items-center gap-2">
+                                <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                                Recomendação do especialista:
+                            </h4>
+                            <p class="text-gray-700 bg-green-50 p-4 rounded-xl">${doctor.recommendation}</p>
+                            <div class="flex items-center gap-2 text-sm text-green-600 font-semibold">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                <span>75% mais rápido em fevereiro</span>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Atualizar indicadores
+                document.querySelectorAll('#doctorTextContainer + .flex .w-3').forEach((dot, i) => {
+                    dot.className = `w-3 h-3 rounded-full ${i === doctorTextIndex ? 'bg-green-500 animate-pulse' : 'bg-gray-300'}`;
+                });
+            }, 3000);
+        }
+
+        // ========== FUNÇÕES DE MODAL ==========
+        window.fecharAdminModal = function() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+            document.getElementById('adminSenha').value = '';
+            document.getElementById('adminLoginError').classList.add('hidden');
+        };
+
+        window.fecharDashboard = function() {
+            document.getElementById('adminDashboard').classList.add('hidden');
+        };
+
+        window.fecharPhoneModal = function() {
+            document.getElementById('phoneModal').classList.add('hidden');
+        };
+
+        // ========== EVENT LISTENERS ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarSolicitacoes();
+            mudarProduto('hipertensiva');
+            iniciarTimer();
+            iniciarRotacaoDoctor();
+
+            // Alternar produtos
+            document.getElementById('btnHipertensiva').addEventListener('click', () => mudarProduto('hipertensiva'));
+            document.getElementById('btnGlicovida').addEventListener('click', () => mudarProduto('glicovida'));
+
+            // Botão Falar com Especialista
+            document.getElementById('btnFalarEspecialista').addEventListener('click', function() {
+                document.getElementById('phoneModal').classList.remove('hidden');
+            });
+
+            document.getElementById('btnFalarAtendente').addEventListener('click', function() {
+                document.getElementById('phoneModal').classList.remove('hidden');
+            });
+
+            // Formulário do Phone Modal
+            document.getElementById('formPhoneModal').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const nome = document.getElementById('phoneModalNome').value;
+                const telefone = document.getElementById('phoneModalTelefone').value;
+                const produto = document.getElementById('phoneModalProduto').value;
+                
+                const novaSolicitacao = {
+                    id: Date.now(),
+                    data: new Date().toISOString(),
+                    nome: nome,
+                    telefone: telefone,
+                    produto: produto,
+                    tipo: 'especialista',
+                    status: 'novo',
+                    observacoes: 'Solicitação via Falar com Especialista'
+                };
+                
+                solicitacoes.push(novaSolicitacao);
+                salvarSolicitacoes();
+                
+                alert('Solicitação enviada! Um especialista entrará em contato.');
+                fecharPhoneModal();
+                this.reset();
+            });
+
+            // Formulário principal de compra
+            document.getElementById('formSolicitacao').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const novaSolicitacao = {
+                    id: Date.now(),
+                    data: new Date().toISOString(),
+                    nome: document.getElementById('nomeCliente').value,
+                    telefone: document.getElementById('telefoneCliente').value,
+                    produto: document.getElementById('produtoCliente').value,
+                    tipo: document.getElementById('tipoCliente').value,
+                    status: 'novo',
+                    observacoes: document.getElementById('observacoesCliente').value
+                };
+
+                solicitacoes.push(novaSolicitacao);
+                salvarSolicitacoes();
+
+                document.getElementById('mensagemSucesso').classList.remove('hidden');
+                this.reset();
+
+                setTimeout(() => {
+                    document.getElementById('mensagemSucesso').classList.add('hidden');
+                }, 3000);
+            });
+
+            // Botão Admin
+            document.getElementById('btnAdmin').addEventListener('click', function() {
+                document.getElementById('adminLoginModal').classList.remove('hidden');
+            });
+
+            // Login Admin
+            document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const senha = document.getElementById('adminSenha').value;
+
+                if (senha === ADMIN_PASSWORD) {
+                    fecharAdminModal();
+                    atualizarDashboard();
+                    document.getElementById('adminDashboard').classList.remove('hidden');
+                } else {
+                    document.getElementById('adminLoginError').classList.remove('hidden');
+                }
+            });
+
+            // Filtros do dashboard
+            document.getElementById('filtroProdutoDashboard').addEventListener('change', atualizarDashboard);
+            document.getElementById('filtroStatusDashboard').addEventListener('change', atualizarDashboard);
+            document.getElementById('buscaDashboard').addEventListener('input', atualizarDashboard);
+
+            // Botões de compra
+            document.getElementById('btnComprarAgora').addEventListener('click', function() {
+                document.getElementById('comprar').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            document.getElementById('btnEncomendarAgora').addEventListener('click', function() {
+                document.getElementById('comprar').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            document.getElementById('btnGarantirProduto').addEventListener('click', function() {
+                document.getElementById('comprar').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            document.getElementById('btnComprarFinal').addEventListener('click', function() {
+                document.getElementById('comprar').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Fechar modais clicando fora
+            window.onclick = function(event) {
+                const adminModal = document.getElementById('adminLoginModal');
+                const doctorModal = document.getElementById('doctorModal');
+                const infoModal = document.getElementById('infoModal');
+                const phoneModal = document.getElementById('phoneModal');
+                
+                if (event.target === adminModal) fecharAdminModal();
+                if (event.target === doctorModal) closeDoctorModal();
+                if (event.target === infoModal) closeInfoModal();
+                if (event.target === phoneModal) fecharPhoneModal();
+            };
+        });
+    </script>
+</body>
+</html>
